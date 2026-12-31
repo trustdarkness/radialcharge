@@ -20,6 +20,17 @@ body {
   font-family: "Anta", Impact, sans-serif;
 }
 
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: url("Saturn_family-black.jpg") bottom center / cover no-repeat;
+  opacity: 0.28;
+  filter: saturate(0.82);
+  pointer-events: none;
+}
+
 .release {
   height: 100vh;
   min-height: 100vh;
@@ -28,6 +39,8 @@ body {
   justify-content: center;
   gap: clamp(32px, 5vw, 72px);
   padding: 48px 48px 50vh;
+  position: relative;
+  z-index: 1;
 }
 
 .cover {
