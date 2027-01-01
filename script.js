@@ -1,7 +1,10 @@
 const audio = document.getElementById('preview');
 const playButton = document.querySelector('.play-button');
 const canvas = document.getElementById('waveform');
+const cover = document.getElementById('cover');
+const displayArea = document.getElementById('saturn-display-link');
 const ctx = canvas.getContext('2d');
+const displayAreaCoords = [440, 1285, 1745, 1730];
 
 let waveform = [];
 let progress = 0;
@@ -13,6 +16,12 @@ function resizeCanvas() {
   canvas.height = Math.round(rect.height * ratio);
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   drawWaveform();
+}
+
+function resizeImageMap() {
+  if (!cover.naturalWidth) return;
+  const scale = cover.clientWidth / cover.naturalWidth;
+  displayArea.coords = displayAreaCoords.map(value => Math.round(value * scale)).join(',');
 }
 
 function drawWaveform() {
@@ -129,6 +138,11 @@ canvas.addEventListener('keydown', event => {
   audio.currentTime = Math.max(0, Math.min(audio.duration, audio.currentTime + delta));
 });
 
-window.addEventListener('resize', resizeCanvas);
+cover.addEventListener('load', resizeImageMap);
+window.addEventListener('resize', () => {
+  resizeCanvas();
+  resizeImageMap();
+});
+if (cover.complete) resizeImageMap();
 resizeCanvas();
 buildWaveform();
